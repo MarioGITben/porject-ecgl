@@ -1,0 +1,168 @@
+import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
+
+interface NavbarProps {
+  className?: string;
+}
+const navLinks = [
+  { name: "Home", href: "/" },
+  { name: "About Us", href: "/about-us" },
+  { name: "Academics", href: "/academics" },
+  { name: "Contact", href: "/contact-us" },
+];
+
+const Navbar: React.FC<NavbarProps> = ({ className = "" }) => {
+  const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
+  const location = useLocation();
+
+  const toggleMenu = (): void => setIsMenuOpen(!isMenuOpen);
+  const closeMenu = (): void => setIsMenuOpen(false);
+
+  const isActive = (href: string) =>
+    href === "/"
+      ? location.pathname === "/"
+      : location.pathname.startsWith(href);
+
+  return (
+    <>
+      <nav
+        className={`relative px-4 py-4 flex justify-between items-center bg-white ${className}`}
+      >
+        <a className="text-3xl mx-3 font-bold flex leading-none" href="/">
+          <h2 className="poppins-bold text-blue-500">ECGL</h2>
+        </a>
+        <div className="lg:hidden">
+          <button
+            className="navbar-burger flex items-center text-blue-600 p-3"
+            onClick={toggleMenu}
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMenuOpen}
+          >
+            <svg
+              className="block h-4 w-4 fill-current"
+              viewBox="0 0 20 20"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <title>Mobile menu</title>
+              <path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
+            </svg>
+          </button>
+        </div>
+        <ul className="hidden absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 lg:flex lg:mx-auto lg:items-center lg:w-auto">
+          {navLinks.map((link, idx) => (
+            <React.Fragment key={link.name}>
+              <li>
+                <a
+                  href={link.href}
+                  className={`text-sm font-bold px-3 ${
+                    isActive(link.href)
+                      ? "text-blue-700 underline"
+                      : "text-gray-400 hover:text-gray-500"
+                  }`}
+                >
+                  {link.name}
+                </a>
+              </li>
+              {idx < navLinks.length - 1 && (
+                <li>
+                  <span className="mx-2 h-5 border-l border-gray-300 inline-block align-middle"></span>
+                </li>
+              )}
+            </React.Fragment>
+          ))}
+        </ul>
+        <a
+          className="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 hover:bg-gray-100 text-sm text-gray-900 font-bold rounded-xl transition duration-200"
+          href="/admissions/requirements"
+        >
+          Admission Portal
+        </a>
+        <a
+          className="hidden lg:inline-block mx-3 py-2 px-6 bg-blue-500 hover:bg-blue-600 text-sm text-white font-bold rounded-xl transition duration-200"
+          href="/student-portal"
+        >
+          Student Portal
+        </a>
+      </nav>
+      {/* ...mobile menu code unchanged... */}
+      <div
+        className={`navbar-menu relative z-50 ${isMenuOpen ? "" : "hidden"}`}
+      >
+        <div
+          className="navbar-backdrop fixed inset-0 bg-gray-800 opacity-25"
+          onClick={closeMenu}
+          aria-hidden="true"
+        ></div>
+        <nav className="fixed top-0 left-0 bottom-0 flex flex-col w-5/6 max-w-sm py-6 px-6 bg-white border-r overflow-y-auto">
+          <div className="flex items-center mb-8">
+            <a className="mr-auto text-3xl font-bold leading-none" href="/">
+              <h2 className="poppins-bold text-blue-500">ECGL</h2>
+            </a>
+            <button
+              className="navbar-close"
+              onClick={closeMenu}
+              aria-label="Close menu"
+            >
+              <svg
+                className="h-6 w-6 text-gray-400 cursor-pointer hover:text-gray-500"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="2"
+                  d="M6 18L18 6M6 6l12 12"
+                ></path>
+              </svg>
+            </button>
+          </div>
+          <div>
+            <ul>
+              {navLinks.map((link) => (
+                <li className="mb-1" key={link.name}>
+                  <a
+                    className={`block p-4 text-sm font-semibold rounded ${
+                      isActive(link.href)
+                        ? "bg-blue-50 text-blue-700"
+                        : "text-gray-400 hover:bg-blue-50 hover:text-blue-600"
+                    }`}
+                    href={link.href}
+                    onClick={closeMenu}
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-auto">
+            <div className="pt-6">
+              <a
+                className="block px-4 py-3 mb-3 leading-loose text-xs text-center font-semibold leading-none bg-gray-50 hover:bg-gray-100 rounded-xl"
+                href="/admissions/requirements"
+                onClick={closeMenu}
+              >
+                Admission Portal
+              </a>
+              <a
+                className="block px-4 py-3 mb-2 leading-loose text-xs text-center text-white font-semibold bg-blue-600 hover:bg-blue-700 rounded-xl"
+                href="/student-portal"
+                onClick={closeMenu}
+              >
+                Student Portal
+              </a>
+            </div>
+            <p className="my-4 text-xs text-center text-gray-400">
+              <span>Copyright © 2021</span>
+            </p>
+          </div>
+        </nav>
+      </div>
+    </>
+  );
+};
+
+export default Navbar;
